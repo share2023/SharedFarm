@@ -1,0 +1,36 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- 前台导航：仅 member/worker/caretaker 看到，admin/operator 看到运营后台链接
+     admin/operator 进入 /shop/* /farming/* 会被 LoginFilter 踢回 dashboard，
+     但 nav 里如果还显示这些链接，会让用户以为"能访问"。这里从源头把链接收掉。 --%>
+<%
+    Object _mId = session.getAttribute("memberId");
+    String _role = _mId == null ? null : String.valueOf(session.getAttribute("role"));
+    boolean _isBackoffice = _role != null && (
+        "admin".equalsIgnoreCase(_role)
+        || "superadmin".equalsIgnoreCase(_role)
+        || "operator".equalsIgnoreCase(_role)
+    );
+    pageContext.setAttribute("isBackoffice", _isBackoffice);
+%>
+<c:choose>
+    <c:when test="${isBackoffice}">
+        <div class="menu-links">
+            <a href="${pageContext.request.contextPath}/operator/dashboard">运营后台</a>
+            <a href="${pageContext.request.contextPath}/operator/members">会员管理</a>
+            <a href="${pageContext.request.contextPath}/operator/orders">订单管理</a>
+            <a href="${pageContext.request.contextPath}/operator/products">商品管理</a>
+            <a href="${pageContext.request.contextPath}/operator/plots">地块管理</a>
+            <a href="${pageContext.request.contextPath}/member/logout" style="color:#ff6b6b;">退出登录</a>
+        </div>
+    </c:when>
+    <c:otherwise>
+        <div class="menu-links">
+            <a href="${pageContext.request.contextPath}/farming/plots">浏览地块</a>
+            <a href="${pageContext.request.contextPath}/farming/crops">作物目录</a>
+            <a href="${pageContext.request.contextPath}/farming/adoption/list">农场认养</a>
+            <a href="${pageContext.request.contextPath}/shop/products">有机商城</a>
+            <a href="${pageContext.request.contextPath}/shop/coupon">优惠券</a>
+            <a href="${pageContext.request.contextPath}/farming/records">我的记录</a>
+        </div>
+    </c:otherwise>
+</c:choose>

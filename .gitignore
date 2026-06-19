@@ -1,0 +1,73 @@
+# Build output
+target/
+wtpwebapps/
+
+# Eclipse / STS metadata
+.metadata/
+.settings/
+.classpath
+.project
+*.iml
+.omc/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code local state (may contain session data and local settings)
+.claude/
+
+# Local debug / probe artifacts (recovery scripts, test dumps, DB probes)
+outputs/
+
+# Class files outside of target/ (defensive — target/ is already covered above)
+*.class
+
+# Backup / temp files
+**/*.bak
+**/*.tmp
+
+# Editor swap / backup files
+*.swp
+*~
+
+# Local command history
+.history/
+
+# Root-level recovery scripts and ad-hoc test dumps (local investigation only)
+find_*.ps1
+fix_*.ps1
+dashboard_*_test.txt
+
+# Logs
+*.log
+logs/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Local env / secrets
+.env
+.env.local
+*.pem
+credentials.*
+
+# Local reports (defensive — *.docx and 报告_*.docx at project root are
+# ad-hoc investigation artifacts; do not let them get committed by mistake)
+*.docx
+报告_*.docx
+
+# Local build log (project-root output from `mvn ... *> build_followup*.log`)
+build_followup*.log
+
+# Internal agent / local handoff state (not public repo content)
+context/
+resources/
+docs/minmax/
+docs/superpowers/
+AGENTS.md
+
+# Root-level local build logs
+build_*.log
+build*.log

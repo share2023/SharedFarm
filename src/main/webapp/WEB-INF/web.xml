@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         id="WebApp_ID"
+         version="6.0">
+
+    <display-name>SharedFarm</display-name>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <!-- 当前为本地 HTTP 调试配置：secure=false，JSESSIONID 可在 HTTP 下发送。 -->
+            <!-- 生产 / 预生产上线 HTTPS 前必须改为 true。是否切 HTTPS 是用户决策项。 -->
+            <secure>false</secure>
+        </cookie-config>
+    </session-config>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/views/common/404.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/views/common/500.jsp</location>
+    </error-page>
+
+    <!--
+        DEV-ONLY LOCAL DEFAULT：下方 <context-param> 中的 DB_URL 是本地开发用的默认值
+        （localhost:1433）。任何生产/预生产/演示部署都必须通过以下方式之一覆盖：
+          - 环境变量 DB_URL
+          - JVM 系统属性 -DDB_URL=...
+          - 在部署环境独立的 web.xml 中覆盖此 context-param
+        DB_USER / DB_PASSWORD 不提供默认值，必须由环境变量或 -D 注入。
+    -->
+    <context-param>
+        <param-name>DB_URL</param-name>
+        <param-value>jdbc:sqlserver://localhost:1433;instanceName=SQLEXPRESS;databaseName=SharedFarm;encrypt=false;trustServerCertificate=true;loginTimeout=30</param-value>
+    </context-param>
+    <!--
+        DB_USER 和 DB_PASSWORD 需通过环境变量或 JVM -D 参数配置，例如：
+        set DB_USER=YOUR_DB_USER_HERE
+        set DB_PASSWORD=YOUR_PASSWORD_HERE
+        禁止在 web.xml、源码或版本库中保存数据库明文凭证。
+    -->
+
+    <listener>
+        <listener-class>com.sharedfarm.listener.DBUtilListener</listener-class>
+    </listener>
+    <listener>
+        <listener-class>com.sharedfarm.listener.OrderTimeoutListener</listener-class>
+    </listener>
+</web-app>

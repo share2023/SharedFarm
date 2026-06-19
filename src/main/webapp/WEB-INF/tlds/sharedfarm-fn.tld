@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib xmlns="https://jakarta.ee/xml/ns/jakartaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-jsptaglibrary_3_0.xsd"
+        version="3.0">
+  <tlib-version>1.0</tlib-version>
+  <short-name>sf</short-name>
+  <uri>https://sharedfarm.com/tags/sharedfarm-fn</uri>
+  <function>
+    <description><![CDATA[将任意字符串转义为可安全嵌入 JS 单引号字符串字面量的形式（处理 ' " \ 换行 </script>）。]]></description>
+    <name>jsString</name>
+    <function-class>com.sharedfarm.jsp.EscapeFunctions</function-class>
+    <function-signature>java.lang.String jsString(java.lang.Object)</function-signature>
+  </function>
+  <function>
+    <description><![CDATA[将任意字符串转义为可安全嵌入 HTML 双引号属性的形式（处理 ' " < > &）。]]></description>
+    <name>attr</name>
+    <function-class>com.sharedfarm.jsp.EscapeFunctions</function-class>
+    <function-signature>java.lang.String attr(java.lang.Object)</function-signature>
+  </function>
+</taglib>

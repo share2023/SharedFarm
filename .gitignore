@@ -19,6 +19,7 @@ wtpwebapps/
 
 # Local debug / probe artifacts (recovery scripts, test dumps, DB probes)
 outputs/
+sql/migration_2026_06_19_wipe_residual_passwords.sql
 
 # Class files outside of target/ (defensive — target/ is already covered above)
 *.class

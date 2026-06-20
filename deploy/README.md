@@ -31,6 +31,12 @@ set JAVA_OPTS=%JAVA_OPTS% -DDB_PASSWORD=YOUR_PASSWORD_HERE
 
 (Linux equivalent uses `JAVA_OPTS="$JAVA_OPTS -D..."`.)
 
+## Report file storage and HTTPS
+
+- Uploaded report files are stored outside the deployed web application. Set `REPORT_STORAGE_DIR` to a writable directory outside `webapps`; if omitted, the application uses `<catalina.base>/sharedfarm-reports`.
+- Do not point `REPORT_STORAGE_DIR` at the deployed application directory or any path below `webapps`.
+- The versioned `web.xml` requires secure session cookies. Production and staging must use HTTPS. Local HTTP testing requires a local-only deployment override and must never change the versioned default.
+
 ## Security notes
 
 - Never commit a real password to git. `YOUR_PASSWORD_HERE` is a placeholder; replace locally before deployment.

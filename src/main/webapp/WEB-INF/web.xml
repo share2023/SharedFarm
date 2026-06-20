@@ -11,9 +11,9 @@
         <session-timeout>30</session-timeout>
         <cookie-config>
             <http-only>true</http-only>
-            <!-- 当前为本地 HTTP 调试配置：secure=false，JSESSIONID 可在 HTTP 下发送。 -->
-            <!-- 生产 / 预生产上线 HTTPS 前必须改为 true。是否切 HTTPS 是用户决策项。 -->
-            <secure>false</secure>
+            <!-- Versioned default: only HTTPS deployments may carry a session cookie. -->
+            <!-- Local HTTP testing requires an untracked deployment-specific override. -->
+            <secure>true</secure>
         </cookie-config>
     </session-config>
 

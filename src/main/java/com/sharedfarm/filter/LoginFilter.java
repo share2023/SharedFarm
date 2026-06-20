@@ -40,6 +40,10 @@ public class LoginFilter implements Filter {
         }
 
         // ===== 1) 静态资源放行（css/js/images/favicon） =====
+        if (rel.startsWith("/images/reports/")) {
+            resp.sendError(HttpServletResponse.SC_NOT_FOUND);
+            return;
+        }
         if (rel.startsWith("/images/") || rel.startsWith("/css/") || rel.startsWith("/js/")
             || rel.endsWith(".css") || rel.endsWith(".js") || rel.endsWith(".png")
             || rel.endsWith(".jpg") || rel.endsWith(".jpeg") || rel.endsWith(".ico")

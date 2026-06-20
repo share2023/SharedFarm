@@ -263,7 +263,10 @@
                 <c:forEach items="${reports}" var="report">
                   <div class="report-item">
                     <c:if test="${not empty report.imageUrl}">
-                      <img src="${pageContext.request.contextPath}/<c:out value="${report.imageUrl}"/>" alt="现场图片" onerror="this.style.display='none'">
+                      <c:url value="/reports/download" var="reportDownloadUrl">
+                        <c:param name="file" value="${report.imageUrl}"/>
+                      </c:url>
+                      <img src="${reportDownloadUrl}" alt="现场图片" onerror="this.style.display='none'">
                     </c:if>
                     <div class="report-body">
                       <div class="meta">

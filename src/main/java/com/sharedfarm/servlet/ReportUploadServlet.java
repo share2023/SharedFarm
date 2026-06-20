@@ -4,12 +4,12 @@ import com.sharedfarm.dao.MemberDao;
 import com.sharedfarm.dao.ProgressReportDao;
 import com.sharedfarm.entity.Member;
 import com.sharedfarm.entity.ProgressReport;
+import com.sharedfarm.util.StoredReportFile;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -20,7 +20,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 @WebServlet("/farming/report/upload")
 @MultipartConfig(
@@ -138,12 +137,13 @@ public class ReportUploadServlet extends HttpServlet {
                     throw new IllegalArgumentException("文件类型不匹配");
                 }
                 // UUID 完全重命名，丢弃原始文件名
-                String fileName = UUID.randomUUID().toString() + ext;
-                String uploadPath = getServletContext().getRealPath("/images/reports/");
-                File uploadDir = new File(uploadPath);
-                if (!uploadDir.exists()) uploadDir.mkdirs();
-                filePart.write(uploadPath + File.separator + fileName);
-                imageUrl = "images/reports/" + fileName;
+                Path storageRoot = resolveStorageRoot();
+                Files.createDirectories(storageRoot);
+                String fileName = StoredReportFile.createFileName(ext);
+                try (InputStream in = filePart.getInputStream()) {
+                    Files.copy(in, StoredReportFile.resolve(storageRoot, fileName));
+                }
+                imageUrl = fileName;
             }
 
             ProgressReport r = new ProgressReport();
@@ -161,5 +161,13 @@ public class ReportUploadServlet extends HttpServlet {
             req.setAttribute("errorMsg", "操作失败，请稍后重试");
             req.getRequestDispatcher("/views/common/error.jsp").forward(req, resp);
         }
+    }
+
+    private Path resolveStorageRoot() {
+        String configuredDirectory = System.getProperty("sharedfarm.report.storage.dir");
+        if (configuredDirectory == null || configuredDirectory.isBlank()) {
+            configuredDirectory = System.getenv("REPORT_STORAGE_DIR");
+        }
+        return StoredReportFile.resolveStorageRoot(configuredDirectory, System.getProperty("catalina.base"));
     }
 }

@@ -397,9 +397,6 @@
                     <fmt:formatDate value="${report.reportDate}" pattern="yyyy-MM-dd"/>
                   </div>
                   <div class="tl-content"><c:out value="${report.content}"/></div>
-                  <c:if test="${not empty report.imageUrl}">
-                    <img src="${pageContext.request.contextPath}/<c:out value="${report.imageUrl}"/>" alt="农事图片" class="tl-image">
-                  </c:if>
                 </div>
               </c:forEach>
             </div>

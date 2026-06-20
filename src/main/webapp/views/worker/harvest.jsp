@@ -194,7 +194,10 @@
                 </td>
                 <td>
                   <c:if test="${not empty report.imageUrl}">
-                    <img src="<c:out value="${report.imageUrl}"/>" alt="采收报告照片" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" onerror="this.style.display='none'"/>
+                    <c:url value="/reports/download" var="reportDownloadUrl">
+                      <c:param name="file" value="${report.imageUrl}"/>
+                    </c:url>
+                    <img src="${reportDownloadUrl}" alt="采收报告照片" style="width:50px;height:50px;object-fit:cover;border-radius:6px;" onerror="this.style.display='none'"/>
                   </c:if>
                 </td>
               </tr>

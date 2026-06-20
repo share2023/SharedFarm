@@ -81,6 +81,20 @@ public class ProgressReportDao {
         return list;
     }
 
+    public ProgressReport getReportByStoredFileName(String fileName) throws SQLException {
+        String legacyReference = "images/reports/" + fileName;
+        String sql = "SELECT report_id, task_id, staff_id, report_date, farm_stage, content, image_url " +
+                "FROM progress_report WHERE image_url = ? OR image_url = ?";
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, fileName);
+            ps.setString(2, legacyReference);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? mapReport(rs) : null;
+            }
+        }
+    }
+
     private ProgressReport mapReport(ResultSet rs) throws SQLException {
         ProgressReport r = new ProgressReport();
         r.setReportId(rs.getInt("report_id"));
